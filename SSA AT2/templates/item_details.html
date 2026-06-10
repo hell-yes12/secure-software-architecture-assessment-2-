@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{ item.name if item else 'Item' }} - Potato Corner</title>
+
+  <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-left">
+      <a href="{{ url_for('Home') }}" class="brand">
+        <img src="{{ url_for('static', filename='icons/logo-512.png') }}" alt="Potato Corner logo" class="logo">
+        <div class="brand-text">
+          <h1>Potato Corner</h1>
+        </div>
+      </a>
+    </div>
+
+    <nav class="nav-links">
+      <a href="{{ url_for('Home') }}">Home</a>
+      <a href="{{ url_for('ReviewsPage') }}">Reviews</a>
+      <a href="{{ url_for('Account') }}">Account</a>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+
+    {% if item %}
+
+      <!-- ITEM DETAILS -->
+      <section class="card" style="padding:25px; margin-bottom:30px;">
+
+        <div style="display:flex; flex-wrap:wrap; gap:25px; align-items:flex-start;">
+
+          <!-- LEFT: IMAGE -->
+          <div style="flex:1 1 300px;">
+            {% if item.image_filename %}
+              <img src="{{ url_for('static', filename='images/' ~ item.image_filename) }}"
+                   alt="{{ item.name }}"
+                   class="detail-img"
+                   style="width:100%; border-radius:12px; object-fit:cover;">
+            {% endif %}
+          </div>
+
+          <!-- RIGHT: DETAILS -->
+          <div style="flex:1 1 300px;">
+            <h2 style="color:#FFD700; margin-bottom:10px;">{{ item.name }}</h2>
+
+            <p class="price" style="font-size:1.4rem; margin-bottom:10px;">
+              ${{ item.price }}
+            </p>
+
+            <p class="desc" style="margin-bottom:20px;">
+              {{ item.description }}
+            </p>
+
+            <div class="actions" style="display:flex; gap:12px; flex-wrap:wrap;">
+              <a class="btn" href="{{ url_for('PlaceOrder', menu_id=item.id) }}">Order</a>
+              <a class="link" href="{{ url_for('PostReview', menu_id=item.id) }}">Write a Review</a>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ITEM REVIEWS -->
+      <section class="card" style="padding:25px;">
+        <h3 style="color:#FFD700; margin-bottom:15px;">Reviews</h3>
+
+        {% if reviews %}
+          <ul class="reviews-list-small" style="padding-left:0; list-style:none;">
+            {% for r in reviews %}
+              <li style="background:white; color:black; padding:15px; border-radius:10px; margin-bottom:12px;">
+                <strong style="color:#0B3D2E;">{{ r.title }}</strong>
+                <span style="font-weight:bold; color:#0B3D2E;"> — ⭐ {{ r.rating }}/5</span>
+                <br>
+                <small>by {{ r.username }} on {{ r.review_date }}</small>
+                <p style="margin-top:8px;">{{ r.review_text }}</p>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p>No reviews yet for this item.</p>
+        {% endif %}
+      </section>
+
+    {% else %}
+      <div class="card" style="padding:25px; text-align:center;">
+        <p>Item not found.</p>
+      </div>
+    {% endif %}
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <small>© 2024 Potato Corner</small>
+  </footer>
+
+</body>
+</html>

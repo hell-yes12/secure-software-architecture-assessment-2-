@@ -1,0 +1,5 @@
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("/static/js/serviceworker.js")
+        .then(() => console.log("Service Worker registered"))
+        .catch(err => console.error("SW registration failed:", err));
+}

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Reviews - Potato Corner</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script defer src="{{ url_for('static', filename='js/reviews.js') }}"></script>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="header-left">
+      <a href="{{ url_for('Home') }}" class="brand">
+        <img src="{{ url_for('static', filename='icons/logo-512.png') }}" alt="Potato Corner logo" class="logo">
+        <div class="brand-text">
+          <h1>Potato Corner</h1>
+        </div>
+      </a>
+    </div>
+
+    <nav class="nav-links">
+      <a href="{{ url_for('Home') }}">Home</a>
+      <a href="{{ url_for('Account') }}">Account</a>
+      <a href="{{ url_for('ReviewsPage') }}" class="btn-nav highlight">Reviews</a>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- ALL REVIEWS SECTION -->
+    <section class="card" style="padding:25px; margin-bottom:30px;">
+      <h2 style="color:#FFD700; margin-bottom:20px;">All Reviews</h2>
+
+      {% if error %}
+        <p class="error">{{ error }}</p>
+      {% endif %}
+
+      {% if reviews %}
+        <ul class="reviews-list">
+          {% for r in reviews %}
+            <li class="review-card" style="background:white; color:black; border-radius:10px; padding:18px; margin-bottom:15px;">
+              
+              <div class="review-meta" style="margin-bottom:10px;">
+                <strong>{{ r.username }}</strong>
+                <span class="date">{{ r.review_date }}</span>
+                <span class="rating" style="font-weight:bold; color:#0B3D2E;">
+                  ⭐ {{ r.rating }}/5
+                </span>
+                <div class="item-name" style="font-style:italic;">
+                  Item: {{ r.item_name or "Unknown" }}
+                </div>
+              </div>
+
+              <h3 class="review-title" style="margin:8px 0; color:#0B3D2E;">{{ r.title }}</h3>
+              <p class="review-text" style="margin-bottom:12px;">{{ r.review_text }}</p>
+
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>No reviews yet. Be the first to review an item!</p>
+      {% endif %}
+    </section>
+
+    <section class="card" style="padding:25px;">
+      <h2 style="color:#FFD700; margin-bottom:20px;">Post a Review</h2>
+
+      {% if session.get('id') %}
+        <form id="consolidated-review-form" method="post" action="{{ url_for('ReviewsPage') }}">
+
+          <label for="menu_id">Item</label>
+          <select name="menu_id" id="menu_id" required>
+            <option value="">-- choose an item --</option>
+            {% for item in menu %}
+              <option value="{{ item.id }}">{{ item.name }}</option>
+            {% endfor %}
+          </select>
+
+          <label for="title">Title</label>
+          <input id="title" name="title" type="text" maxlength="80" value="{{ form_title|default('') }}"/>
+
+          <label for="rating">Rating</label>
+          <input id="rating" name="rating" type="number" min="1" max="5" value="{{ form_rating|default('5') }}" required />
+
+          <label for="review_text">Review</label>
+          <textarea id="review_text" name="review_text" rows="4" minlength="10" required>{{ form_text|default('') }}</textarea>
+
+          <button type="submit" class="btn" style="margin-top:15px; width:100%;">Submit Review</button>
+        </form>
+
+      {% else %}
+        <p>
+          <a href="{{ url_for('Login') }}" class="link">Log in</a> to post a review.
+        </p>
+      {% endif %}
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <small>© 2024 Potato Corner</small>
+  </footer>
+
+</body>
+</html>

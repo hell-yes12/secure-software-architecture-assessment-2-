@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Post Review - {{ item.name if item }}</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script defer src="{{ url_for('static', filename='js/reviews.js') }}"></script>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-left">
+      <a href="{{ url_for('Home') }}" class="brand">
+        <img src="{{ url_for('static', filename='icons/logo-512.png') }}" alt="Potato Corner logo" class="logo">
+        <div class="brand-text">
+          <h1>Potato Corner</h1>
+        </div>
+      </a>
+    </div>
+
+    <nav class="nav-links">
+      <a href="{{ url_for('Home') }}">Home</a>
+      <a href="{{ url_for('ReviewsPage') }}">All Reviews</a>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+
+    <div class="card" style="max-width: 500px; margin: 40px auto; padding: 25px;">
+      <h2 style="text-align:center; color:#FFD700; margin-bottom: 20px;">
+        Review: {{ item.name }}
+      </h2>
+
+      {% if error %}
+        <p class="error" style="text-align:center;">{{ error }}</p>
+      {% endif %}
+
+      <form id="single-review-form" method="post" action="{{ url_for('PostReview', menu_id=item.id) }}">
+
+        <label for="title">Title</label>
+        <input id="title" name="title" type="text" maxlength="80" value="{{ title|default('') }}" />
+
+        <label for="rating">Rating</label>
+        <input id="rating" name="rating" type="number" min="1" max="5" value="{{ rating|default('5') }}" required />
+
+        <label for="review_text">Review</label>
+        <textarea id="review_text" name="review_text" rows="5" minlength="10" required>{{ review_text|default('') }}</textarea>
+
+        <button type="submit" class="btn" style="width:100%; margin-top:15px;">
+          Post Review
+        </button>
+      </form>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <small>© 2024 Potato Corner</small>
+  </footer>
+
+</body>
+</html>

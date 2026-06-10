@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Account - Potato Corner</title>
+  <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <meta name="theme-color" content="#1E6F4A">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-left">
+      <a href="{{ url_for('Home') }}" class="brand">
+        <img src="{{ url_for('static', filename='icons/logo-512.png') }}" class="logo">
+          <h1>Potato Corner</h1>
+        </div>
+      </a>
+    </div>
+    <nav class="nav-links">
+      <a href="{{ url_for('Home') }}">Home</a>
+      <a href="{{ url_for('ReviewsPage') }}">Reviews</a>
+      <a href="{{ url_for('Logout') }}" class="btn-nav danger">Logout</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container">
+
+      {% if user %}
+
+        <!-- ACCOUNT HEADER -->
+        <div class="account-header card">
+          <div class="account-avatar">👤</div>
+          <div class="account-info">
+            <h2>{{ user['username'] }}</h2>
+            <p>Member account</p>
+          </div>
+          <div style="margin-left:auto; text-align:right;">
+            <div class="points-badge">⭐ {{ user['points'] }} Points</div>
+            <p style="font-size:0.78rem; color:rgba(255,255,255,0.55); margin-top:6px;">
+              Earn 5 pts per item ordered.<br>Redeem 50 pts for a free item.
+            </p>
+          </div>
+        </div>
+
+        <!-- ORDERS -->
+        <div class="card" style="padding:24px;">
+          <h3 class="section-title">Your Orders</h3>
+
+          {% if orders %}
+            <div style="overflow-x:auto;">
+              <table class="orders-table">
+                <thead>
+                  <tr>
+                    <th>Order #</th>
+                    <th>Item</th>
+                    <th>Qty</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for o in orders %}
+                    <tr>
+                      <td>#{{ o['id'] }}</td>
+                      <td>{{ o['menu_name'] or '—' }}</td>
+                      <td>{{ o['quantity'] }}</td>
+                      <td>
+                        <span class="status-badge {{ o['status'] }}">
+                          {{ o['status'] }}
+                        </span>
+                      </td>
+                      <td style="font-size:0.82rem; color:#555;">{{ o['created_at'][:10] }}</td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          {% else %}
+            <p style="color:rgba(255,255,255,0.5); font-size:0.9rem;">
+              No orders yet. <a href="{{ url_for('Home') }}" class="link">Browse the menu</a> to place your first order!
+            </p>
+          {% endif %}
+        </div>
+
+      {% else %}
+        <div class="form-card">
+          <p style="text-align:center; color:rgba(255,255,255,0.7);">
+            Please <a href="{{ url_for('Login') }}" class="link">log in</a> to view your account.
+          </p>
+        </div>
+      {% endif %}
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <small>© 2024 Potato Corner</small>
+  </footer>
+
+</body>
+</html>

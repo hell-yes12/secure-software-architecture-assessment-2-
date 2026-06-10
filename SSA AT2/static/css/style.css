@@ -1,0 +1,253 @@
+/* GLOBAL ------------------------------------------------------------ */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', Arial, sans-serif;
+    background-color: #0B3D2E;
+    color: #ffffff;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* HEADER ------------------------------------------------------------ */
+.site-header {
+    background: #1E6F4A;
+    color: #FFD700;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo {
+    height: 55px;
+}
+
+.brand-text h1 {
+    margin: 0;
+    font-size: 1.4rem;
+    color: #FFD700;
+}
+
+.brand-text .sub {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #ffffff;
+}
+
+/* NAVIGATION -------------------------------------------------------- */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.nav-links a {
+    font-weight: 600;
+    color: #FFD700;
+}
+
+.nav-links a:hover {
+    color: #ffffff;
+}
+
+/* NAV BUTTONS */
+.btn-nav {
+    background: none;
+    color: #FFD700;
+    padding: 0;
+    border-radius: 0;
+    font-weight: 600;
+}
+
+.btn-nav:hover {
+    color: #ffffff;
+    background: none;
+}
+
+.btn-nav.highlight {
+    background: #ffea7a;
+}
+
+.btn-nav.danger {
+    background: #ff4d4d;
+    color: white;
+}
+
+.btn-nav.danger:hover {
+    background: #ff9999;
+}
+
+/* MAIN CONTAINER ---------------------------------------------------- */
+.container {
+    padding: 20px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* INTRO SECTION ----------------------------------------------------- */
+.intro {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.intro h2 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    color: #FFD700;
+}
+
+/* MENU GRID --------------------------------------------------------- */
+.section-title {
+    font-size: 1.8rem;
+    color: #FFD700;
+    margin-bottom: 15px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+/* MENU ITEM CARD ---------------------------------------------------- */
+.card {
+    background: #1E6F4A;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    text-align: center;
+}
+
+.menu-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.menu-item h3 {
+    margin: 12px 0 6px;
+    color: #FFD700;
+}
+
+.price {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.item-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+/* BUTTONS ----------------------------------------------------------- */
+.btn {
+    background: #FFD700;
+    color: #0B3D2E;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: 700;
+    display: inline-block;
+}
+
+.btn:hover {
+    background: #ffffff;
+}
+
+.link {
+    color: #FFD700;
+    font-weight: 600;
+}
+
+.link:hover {
+    color: #ffffff;
+}
+
+/* FORMS ------------------------------------------------------------- */
+label {
+    display: block;
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="password"],
+select,
+textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    margin-top: 6px;
+    background: #ffffff;
+    color: #000;
+}
+
+button {
+    margin-top: 12px;
+    padding: 10px 16px;
+    background: #FFD700;
+    color: #0B3D2E;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+button:hover {
+    background: #ffffff;
+}
+
+/* REVIEWS ----------------------------------------------------------- */
+.review-card {
+    background: #ffffff;
+    color: #000;
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 12px;
+}
+
+.review-meta {
+    font-size: 0.9rem;
+    color: #444;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* FOOTER ------------------------------------------------------------ */
+.site-footer {
+    text-align: center;
+    padding: 20px;
+    background: #1E6F4A;
+    color: #FFD700;
+    margin-top: 40px;
+    font-size: 0.9rem;
+}
+
+/* Remove button styling from login/register */
+.nav-links .btn-nav {
+    background: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    color: #FFD700 !important;
+    font-weight: 600 !important;
+}
+
+.nav-links .btn-nav:hover {
+    background: none !important;
+    color: #ffffff !important;
+}

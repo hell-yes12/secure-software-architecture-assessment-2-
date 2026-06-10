@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Potato Corner</title>
+
+  <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <meta name="theme-color" content="#0B3D2E">
+
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-left">
+      <a href="{{ url_for('Home') }}" class="brand">
+        <img src="{{ url_for('static', filename='icons/logo-512.png') }}" alt="Potato Corner logo" class="logo">
+        <div>
+          <h1>Potato Corner</h1>
+          <p class="sub">Shop 8Q/351 Oran Park Dr, Oran Park NSW 2570</p>
+        </div>
+      </a>
+    </div>
+
+    <nav class="nav-links">
+      <a href="{{ url_for('Home') }}">Home</a>
+      <a href="{{ url_for('ReviewsPage') }}">Reviews</a>
+
+      {% if session.get('id') %}
+        <a href="{{ url_for('Account') }}">Account</a>
+        <a href="{{ url_for('Logout') }}" class="btn-nav danger">Logout</a>
+      {% else %}
+        <a href="{{ url_for('Login') }}" class="btn-nav">Login</a>
+        <a href="{{ url_for('Register') }}" class="btn-nav highlight">Register</a>
+      {% endif %}
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+
+    <!-- INTRO SECTION -->
+    <section class="intro">
+      {% if session.get('username') %}
+        <h2>Hey {{ session['username'] }} 👋</h2>
+        <p>Welcome back to Potato Corner!</p>
+      {% else %}
+        <h2>Welcome to Potato Corner</h2>
+        <p>Order online and pick up in-store. Pay when you collect.</p>
+      {% endif %}
+    </section>
+
+    <!-- MENU SECTION -->
+    <section class="menu-grid">
+      <h2 class="section-title">Menu</h2>
+
+      {% if menu %}
+        <div class="grid">
+          {% for it in menu %}
+            <article class="menu-item card">
+              <a href="{{ url_for('ItemDetails', item_id=it.id) }}">
+                {% if it.image_filename %}
+                  <img src="{{ url_for('static', filename='images/' ~ it.image_filename) }}"
+                       alt="{{ it.name }}" class="menu-img">
+                {% endif %}
+                <h3>{{ it.name }}</h3>
+              </a>
+
+              <p class="price">${{ it.price }}</p>
+
+              <div class="item-actions">
+                <a class="btn" href="{{ url_for('PlaceOrder', menu_id=it.id) }}">Order</a>
+                <a class="link" href="{{ url_for('ItemDetails', item_id=it.id) }}">Details</a>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p>No menu items found.</p>
+      {% endif %}
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <small>© 2024 Potato Corner</small>
+  </footer>
+
+</body>
+</html>
